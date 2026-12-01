@@ -69,9 +69,7 @@ async def worker(dsn, mode, senders, creator_id, stream_id, gift_id, deadline, l
 async def main_async(args):
     dsn = os.environ.get("DATABASE_URL", "postgres://postgres:postgres@127.0.0.1:5432/livegift")
     async with await psycopg.AsyncConnection.connect(dsn) as conn, conn.cursor() as cur:
-        await cur.execute(
-            "SELECT s.id, s.creator_id FROM gifting_stream s ORDER BY s.id LIMIT 1"
-        )
+        await cur.execute("SELECT s.id, s.creator_id FROM gifting_stream s ORDER BY s.id LIMIT 1")
         stream_id, creator_id = await cur.fetchone()
         await cur.execute("SELECT id FROM gifting_gift WHERE code = 'rose'")
         (gift_id,) = await cur.fetchone()

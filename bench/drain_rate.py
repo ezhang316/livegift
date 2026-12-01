@@ -1,6 +1,6 @@
 """Measure how fast the outbox relay + consumer applies a backlog of gift events.
 
-    CREATOR_CREDIT_MODE=async uv run python bench/drain_rate.py --label async-drain
+CREATOR_CREDIT_MODE=async uv run python bench/drain_rate.py --label async-drain
 """
 
 import argparse

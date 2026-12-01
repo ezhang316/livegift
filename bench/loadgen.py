@@ -48,8 +48,14 @@ async def run_proc(args, tokens, stream_ids, proc_index):
     async with httpx.AsyncClient(limits=limits, timeout=30) as client:
         await asyncio.gather(
             *[
-                worker(client, url_for, tokens[(proc_index * args.concurrency + i) % len(tokens)],
-                       deadline, latencies, statuses)
+                worker(
+                    client,
+                    url_for,
+                    tokens[(proc_index * args.concurrency + i) % len(tokens)],
+                    deadline,
+                    latencies,
+                    statuses,
+                )
                 for i in range(args.concurrency)
             ]
         )
