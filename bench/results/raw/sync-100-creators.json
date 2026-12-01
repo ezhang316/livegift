@@ -1,0 +1,16 @@
+{
+  "label": "sync-100-creators",
+  "concurrency": 32,
+  "duration_s": 20.0,
+  "requests": 3037,
+  "successful": 3037,
+  "throughput_rps": 151.8,
+  "p50_ms": 204.9,
+  "p95_ms": 268.3,
+  "p99_ms": 299.5,
+  "max_ms": 415.0,
+  "mean_ms": 210.6,
+  "statuses": {
+    "201": 3037
+  }
+}

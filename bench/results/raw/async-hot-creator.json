@@ -1,0 +1,16 @@
+{
+  "label": "async-hot-creator",
+  "concurrency": 32,
+  "duration_s": 20.0,
+  "requests": 3154,
+  "successful": 3154,
+  "throughput_rps": 157.7,
+  "p50_ms": 203.1,
+  "p95_ms": 238.9,
+  "p99_ms": 268.8,
+  "max_ms": 382.5,
+  "mean_ms": 202.2,
+  "statuses": {
+    "201": 3154
+  }
+}

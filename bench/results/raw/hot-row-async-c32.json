@@ -1,0 +1,11 @@
+{
+  "label": "hot-row-async-c32",
+  "mode": "async",
+  "concurrency": 32,
+  "duration_s": 20.0,
+  "transactions": 24714,
+  "tps": 1235.7,
+  "p50_ms": 24.26,
+  "p95_ms": 38.7,
+  "p99_ms": 46.51
+}

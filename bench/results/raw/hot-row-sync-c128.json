@@ -1,0 +1,11 @@
+{
+  "label": "hot-row-sync-c128",
+  "mode": "sync",
+  "concurrency": 128,
+  "duration_s": 20.0,
+  "transactions": 7474,
+  "tps": 373.7,
+  "p50_ms": 228.89,
+  "p95_ms": 1081.87,
+  "p99_ms": 1671.13
+}

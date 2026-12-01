@@ -1,0 +1,16 @@
+{
+  "label": "async-100-creators",
+  "concurrency": 32,
+  "duration_s": 20.0,
+  "requests": 3275,
+  "successful": 3275,
+  "throughput_rps": 163.8,
+  "p50_ms": 195.2,
+  "p95_ms": 236.9,
+  "p99_ms": 263.7,
+  "max_ms": 374.9,
+  "mean_ms": 195.3,
+  "statuses": {
+    "201": 3275
+  }
+}

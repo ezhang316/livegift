@@ -1,0 +1,11 @@
+{
+  "label": "hot-row-async-c8",
+  "mode": "async",
+  "concurrency": 8,
+  "duration_s": 20.0,
+  "transactions": 33940,
+  "tps": 1697.0,
+  "p50_ms": 4.32,
+  "p95_ms": 7.59,
+  "p99_ms": 10.63
+}

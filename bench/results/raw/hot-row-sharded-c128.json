@@ -1,0 +1,11 @@
+{
+  "label": "hot-row-sharded-c128",
+  "mode": "sharded",
+  "concurrency": 128,
+  "duration_s": 20.0,
+  "transactions": 20612,
+  "tps": 1030.6,
+  "p50_ms": 102.4,
+  "p95_ms": 253.08,
+  "p99_ms": 424.13
+}

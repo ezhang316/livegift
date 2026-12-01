@@ -1,0 +1,11 @@
+{
+  "label": "hot-row-sync-c32",
+  "mode": "sync",
+  "concurrency": 32,
+  "duration_s": 20.0,
+  "transactions": 14951,
+  "tps": 747.5,
+  "p50_ms": 23.87,
+  "p95_ms": 147.37,
+  "p99_ms": 239.24
+}

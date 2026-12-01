@@ -1,0 +1,8 @@
+{
+  "label": "async-100-creators-drain",
+  "backlog": 3756,
+  "applied": 3756,
+  "seconds": 0.29,
+  "events_per_second": 13133.2,
+  "batch_size": 500
+}
