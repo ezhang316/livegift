@@ -36,7 +36,15 @@ class Command(BaseCommand):
                 "enable.auto.commit": False,
             }
         )
-        consumer.subscribe([GIFT_TOPIC])
+        assigned = False
+
+        def on_assign(_consumer, partitions):
+            nonlocal assigned, idle_since
+            assigned = True
+            idle_since = time.monotonic()  # idle clock starts once we own partitions
+            log.info("assigned partitions %s", [p.partition for p in partitions])
+
+        consumer.subscribe([GIFT_TOPIC], on_assign=on_assign)
 
         stopping = False
 
@@ -48,7 +56,7 @@ class Command(BaseCommand):
         signal.signal(signal.SIGINT, stop)
 
         shards = settings.EARNINGS_SHARDS
-        idle_since = time.monotonic()
+        started = idle_since = time.monotonic()
         try:
             while not stopping:
                 messages = consumer.consume(num_messages=batch_size, timeout=1.0)
@@ -57,7 +65,12 @@ class Command(BaseCommand):
                     if m.error() is not None:
                         log.warning("kafka error: %s", m.error())
                 if not good:
-                    if max_idle and time.monotonic() - idle_since > max_idle:
+                    # Joining the consumer group takes a few seconds; don't count
+                    # that as idle, or --max-idle can exit before any messages arrive.
+                    if max_idle and assigned and time.monotonic() - idle_since > max_idle:
+                        break
+                    if max_idle and not assigned and time.monotonic() - started > max(30, 6 * max_idle):
+                        log.error("no partitions assigned; giving up")
                         break
                     continue
                 idle_since = time.monotonic()
