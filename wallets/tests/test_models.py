@@ -30,6 +30,4 @@ def test_user_can_only_have_one_wallet(wallet):
 
 def test_database_rejects_zero_amount_transaction(wallet):
     with pytest.raises(IntegrityError):
-        Transaction.objects.create(
-            wallet=wallet, kind=Transaction.Kind.TOP_UP, amount=0, balance_after=0
-        )
+        Transaction.objects.create(wallet=wallet, kind=Transaction.Kind.TOP_UP, amount=0, balance_after=0)
