@@ -32,7 +32,8 @@ SQL_EVENT = """INSERT INTO gifting_giftevent (id, sender_id, creator_id, stream_
                created_at) VALUES (%s, %s, %s, %s, %s, 1, 1, now())"""
 SQL_DEBIT = "UPDATE wallets_wallet SET balance = balance - 1, updated_at = now() WHERE id = %s"
 SQL_LEDGER = """INSERT INTO wallets_transaction
-                (wallet_id, kind, amount, balance_after, reference, created_at) VALUES (%s, 'GIFT_SENT', -1, %s, %s, now())"""
+                (wallet_id, kind, amount, balance_after, reference, created_at)
+                VALUES (%s, 'GIFT_SENT', -1, %s, %s, now())"""
 SQL_CREDIT = """INSERT INTO gifting_creatorearnings (creator_id, shard, units, updated_at)
                 VALUES (%s, %s, %s, now())
                 ON CONFLICT (creator_id, shard) DO UPDATE
