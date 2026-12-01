@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: livegift
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 2s --health-retries 30
+      kafka:
+        # Default config: single-node KRaft broker advertised on localhost:9092.
+        image: apache/kafka:3.9.1
+        ports: ["9092:9092"]
+
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/livegift
+      REDIS_URL: redis://localhost:6379/0
+      TEST_REDIS_URL: redis://localhost:6379/15
+      KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+      KAFKA_TEST: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Check migrations are up to date
+        run: uv run python manage.py makemigrations --check --dry-run
+      - name: Wait for Kafka
+        run: timeout 90 bash -c 'until (echo > /dev/tcp/localhost/9092) 2>/dev/null; do sleep 1; done'
+      - name: Tests (including Kafka round trip)
+        run: uv run pytest -v
+      - name: Reconciliation on demo data
+        run: |
+          uv run python manage.py migrate --noinput
+          uv run python manage.py seed_demo
+          uv run python manage.py reconcile

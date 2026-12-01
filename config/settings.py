@@ -48,6 +48,9 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+if not DEBUG:
+    # In containers, serve collected static files (admin CSS/JS) from gunicorn.
+    MIDDLEWARE.insert(2, "whitenoise.middleware.WhiteNoiseMiddleware")
 
 ROOT_URLCONF = "config.urls"
 
@@ -72,7 +75,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 # ON CONFLICT upserts are central to the design.
 DATABASES = {
     "default": dj_database_url.parse(
-        env("DATABASE_URL", "postgres://postgres@127.0.0.1:5432/livegift"),
+        env("DATABASE_URL", "postgres://postgres:postgres@127.0.0.1:5432/livegift"),
         conn_max_age=int(env("DB_CONN_MAX_AGE", "60")),
         conn_health_checks=True,
     )
