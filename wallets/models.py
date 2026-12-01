@@ -9,18 +9,14 @@ class Wallet(models.Model):
     so arithmetic is exact.
     """
 
-    user = models.OneToOneField(
-        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="wallet"
-    )
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="wallet")
     balance = models.BigIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         constraints = [
-            models.CheckConstraint(
-                condition=models.Q(balance__gte=0), name="wallet_balance_non_negative"
-            )
+            models.CheckConstraint(condition=models.Q(balance__gte=0), name="wallet_balance_non_negative")
         ]
 
     def __str__(self):
@@ -40,6 +36,8 @@ class Transaction(models.Model):
     # Signed: positive credits the wallet, negative debits it.
     amount = models.BigIntegerField()
     balance_after = models.BigIntegerField()
+    # ID of the business event behind this entry (e.g. a GiftEvent), for tracing.
+    reference = models.UUIDField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
